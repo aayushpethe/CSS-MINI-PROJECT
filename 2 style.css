@@ -1,0 +1,137 @@
+*{
+    margin: 0;
+    padding: 0;
+    font-family: "Bebas Neue", sans-serif;
+    /* paste only font family  */
+}
+
+.main_box{
+    background: url(2\ image.jpg);
+    height: 100vh;
+    /* viewport height means total screen  */
+    background-size: cover;
+}
+
+.btn_one i{
+    color: white;
+    font-size: 30px;
+    font-weight: 700;
+    position: absolute;
+    left: 16px;
+    line-height: 60px;
+    /* to control the vertical spacing between lines of text within an element */
+    cursor: pointer;
+    transition: all 0.3s linear;
+
+}
+
+.sidebar_menu{
+    position: fixed;
+    height: 100vh;
+    width: 300px;
+    /* height and width inspect karne ke baad pata chalega */
+    background-color: rgb(255, 255, 255,0.1);
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.5);
+    left: -350px;
+    transition: all 0.3s linear;
+}
+
+.sidebar_menu .logo{
+    position: absolute;
+    width: 100%;
+    line-height: 60px;
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.5);
+    height: 60px;
+}
+.sidebar_menu .logo a{
+    position: absolute;
+    left: 50px;
+    color: white;
+    text-decoration: none;
+    font-size: 40px;
+    font-weight: 500;
+}
+
+.sidebar_menu .btn_two i{
+    color: grey;
+    font-size: 25px;
+    line-height: 60px;
+    position: absolute;
+    left: 275px;
+    opacity: 0;
+    cursor: pointer;
+    transition: all 0.3s linear;
+
+}
+
+.sidebar_menu .menu{
+    position: absolute;
+    width: 100%;
+    top: 80px;
+}
+
+.sidebar_menu .menu li{
+    margin-top: 6px ;
+    padding: 10px 20px;
+
+}
+
+.sidebar_menu .menu i,a{
+    /* i for icon */
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+}
+
+.sidebar_menu .menu i{
+    padding-right: 10px;
+}
+
+.sidebar_menu .social_media {
+    position: absolute;
+    left: 25%;
+    bottom: 50px;
+}
+
+.sidebar_menu .social_media i{
+    color: white;
+    opacity: 0.5;
+    padding: 2px;
+
+}
+
+#check{
+    display: none;
+}
+
+
+.sidebar_menu .menu li:hover {
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.5);
+}
+
+.btn_one:hover i{
+    font-size: 40px;
+}
+
+.btn_two:hover i{
+    font-size: 30px;
+}
+
+
+.sidebar_menu .social_media i:hover{
+    opacity: 1.1;
+    transform: scale(1.1);
+}
+
+#check:checked~.sidebar_menu{
+    left: 0;
+    /* as if we click on btn one (means 3 lines) then it get checked then the side bar is visible and if we click the cross then it get unchecked sidebar is gayab as we can't double click on btn one as btn two(cross) is overlaped on btn one*/
+}
+
+#check:checked ~ .btn_one i{
+    opacity: 0;
+}
+
+#check:checked ~.sidebar_menu .btn_two i{
+    opacity: 1;
+}
